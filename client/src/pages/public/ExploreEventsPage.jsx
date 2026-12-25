@@ -29,6 +29,7 @@ const ExploreEventsPage = () => {
   }, [debouncedSearch, category, dateFrom, dateTo]);
 
   useEffect(() => {
+    let isMounted = true;
     const fetchEvents = async () => {
       setLoading(true);
       try {
@@ -41,15 +42,22 @@ const ExploreEventsPage = () => {
           limit: 9,
           sort: 'eventDate',
         });
-        setEvents(data.data.events || []);
-        setPagination(data.data.pagination);
+        if (!isMounted) return;
+        setEvents(data?.data?.events || []);
+        setPagination(data?.data?.pagination || null);
       } catch (err) {
+        if (!isMounted) return;
+        setEvents([]);
+        setPagination(null);
         toast.error(getApiError(err, 'Unable to load events.'));
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
     fetchEvents();
+    return () => {
+      isMounted = false;
+    };
   }, [debouncedSearch, category, dateFrom, dateTo, page, toast]);
 
   const handleReset = () => {

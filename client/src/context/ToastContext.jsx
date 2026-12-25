@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
@@ -22,11 +22,14 @@ export const ToastProvider = ({ children }) => {
     [removeToast]
   );
 
-  const toast = {
-    success: (msg, dur) => addToast(msg, 'success', dur),
-    error: (msg, dur) => addToast(msg, 'error', dur ?? 5200),
-    info: (msg, dur) => addToast(msg, 'info', dur),
-  };
+  const toast = useMemo(
+    () => ({
+      success: (msg, dur) => addToast(msg, 'success', dur),
+      error: (msg, dur) => addToast(msg, 'error', dur ?? 5200),
+      info: (msg, dur) => addToast(msg, 'info', dur),
+    }),
+    [addToast]
+  );
 
   const styles = {
     success: {
