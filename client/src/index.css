@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #040812;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.14), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.08), transparent 45%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Sleek dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060c1b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.5);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-xl shadow-glass;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.08] bg-navy-900/75 backdrop-blur-2xl shadow-card3d;
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .card-3d:hover {
+    transform: translateY(-6px) rotateX(1.5deg);
+    border-color: rgba(52, 211, 153, 0.35);
+    box-shadow: 0 30px 60px -20px rgba(2, 6, 23, 0.9), 0 0 35px -12px rgba(16, 185, 129, 0.28);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-400 px-5 py-2.5 text-sm font-semibold text-navy-950 shadow-glow transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:border-electric-400/50 hover:bg-electric-500/10 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-blue {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-electric-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-blue transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-semibold text-rose-300 transition-all duration-200 hover:bg-rose-500/20 hover:border-rose-400/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-navy-950/70 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition-all duration-200 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/20;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-emerald-300 via-teal-200 to-electric-400 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-size: 44px 44px;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.5) 25%,
+    rgba(51, 65, 85, 0.7) 50%,
+    rgba(30, 41, 59, 0.5) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}

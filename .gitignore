@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment variables
+.env
+server/.env
+client/.env
+*.local
+
+# Build output
+client/dist/
+dist/
+
+# Uploaded private files
+server/uploads/events/*
+server/uploads/volunteers/*
+server/uploads/documents/*
+!server/uploads/events/.gitkeep
+!server/uploads/volunteers/.gitkeep
+!server/uploads/documents/.gitkeep
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Ignore uploaded images
+server/uploads/images/*
+!server/uploads/images/.gitkeep
