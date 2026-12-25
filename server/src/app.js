@@ -39,13 +39,20 @@ app.use(
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || env.CLIENT_ORIGINS.includes(origin)) {
+      if (!origin) return callback(null, true);
+      const normalized = origin.trim().replace(/\/+$/, '');
+      if (env.CLIENT_ORIGINS.includes(normalized)) {
         return callback(null, true);
       }
-      if (env.NODE_ENV !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
+      if (/^https:\/\/eventora(-[a-z0-9-]+)?\.vercel\.app$/i.test(normalized)) {
         return callback(null, true);
       }
-      return callback(new Error('Origin not allowed by CORS policy'));
+      if (env.NODE_ENV !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(normalized)) {
+        return callback(null, true);
+      }
+      const err = new Error('Origin not allowed by CORS policy');
+      err.statusCode = 403;
+      return callback(err);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],

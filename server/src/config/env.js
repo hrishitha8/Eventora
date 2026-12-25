@@ -3,12 +3,20 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const DEFAULT_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://eventora-six-murex.vercel.app',
+];
+
 const parseOrigins = (raw) => {
-  if (!raw) return ['http://localhost:5173', 'http://127.0.0.1:5173'];
-  return raw
-    .split(',')
-    .map((o) => o.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
+  const configured = raw
+    ? raw
+        .split(',')
+        .map((o) => o.trim().replace(/\/+$/, ''))
+        .filter(Boolean)
+    : [];
+  return [...new Set([...DEFAULT_ORIGINS, ...configured])];
 };
 
 const parseList = (raw) => {
